@@ -6,9 +6,13 @@ pipeline:
   - name: WhitespaceTokenizer
   - name: RegexFeaturizer
   - name: CountVectorsFeaturizer
-  - name: SklearnIntentClassifier
-    C: [1, 2, 5, 10]
-    kernels: ["linear"]
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  - name: LogisticRegressionClassifier
+    max_iter: 200
+    class_weight: balanced
   - name: RegexEntityExtractor
     use_lookup_tables: true
     use_regexes: true
