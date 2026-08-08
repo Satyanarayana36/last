@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: biryani-buddy-bot
+    runtime: docker
+    plan: free             # lightweight pipeline is tuned for the 512 MB tier
+    region: singapore
+    rootDir: rasa-bot      # remove this line if the bot is the repo root
+    dockerfilePath: ./Dockerfile
+    # Rasa's "/" returns 405 for GET, so health-check a real GET endpoint.
+    healthCheckPath: /version
+    autoDeploy: true

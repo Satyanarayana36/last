@@ -1,0 +1,8 @@
+.rasa/
+models/
+__pycache__/
+*.pyc
+.git/
+venv/
+.venv/
+out.log
