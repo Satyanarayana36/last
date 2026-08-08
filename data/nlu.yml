@@ -1,0 +1,172 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hi
+      - hey
+      - hello
+      - namaste
+      - good morning
+      - good evening
+      - hey there
+      - hi biryani buddy
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - see you
+      - cya
+      - talk later
+
+  - intent: thanks
+    examples: |
+      - thanks
+      - thank you
+      - thanks a lot
+      - great, thanks
+
+  - intent: bot_challenge
+    examples: |
+      - are you a bot
+      - are you human
+      - am I talking to a person
+      - who are you
+
+  - intent: ask_menu
+    examples: |
+      - show me the menu
+      - menu please
+      - what do you serve
+      - what's on the menu
+      - food list
+      - i want to see the food items
+      - what can i order
+
+  - intent: ask_dish
+    examples: |
+      - show me [Starters](category)
+      - what [starters](category) do you have
+      - any [appetizers](category)
+      - show [Main Course](category)
+      - [main course](category) items
+      - [biryani](category) specials
+      - what [biryanis](category) do you have
+      - show me [Desserts](category)
+      - any [dessert](category)
+      - [sweets](category)
+      - show me [Drinks](category)
+      - what [drinks](category) do you have
+      - [beverages](category)
+      - i want [snacks](category)
+      - list the [curry](category) dishes
+
+  - intent: ask_timings
+    examples: |
+      - what are your timings
+      - when do you open
+      - closing time
+      - are you open now
+      - opening hours
+      - what time do you close
+
+  - intent: ask_location
+    examples: |
+      - where are you located
+      - address please
+      - how do i reach you
+      - location
+      - which area are you in
+      - do you have parking
+
+  - intent: ask_contact
+    examples: |
+      - contact number
+      - phone number
+      - how can i call you
+      - email id
+      - contact details
+
+  - intent: book_table
+    examples: |
+      - i want to book a table
+      - book a table
+      - table reservation
+      - reserve a table for 4
+      - can i make a booking
+      - i'd like to reserve a table tonight
+
+  - intent: affirm
+    examples: |
+      - yes
+      - yeah
+      - correct
+      - sure
+      - ok
+
+  - intent: deny
+    examples: |
+      - no
+      - nope
+      - not now
+      - cancel
+
+  - synonym: Starters
+    examples: |
+      - starters
+      - starter
+      - appetizers
+      - appetizer
+      - snacks
+
+  - synonym: Main Course
+    examples: |
+      - main course
+      - mains
+      - main
+      - biryani
+      - biryanis
+      - curry
+
+  - synonym: Desserts
+    examples: |
+      - desserts
+      - dessert
+      - sweets
+      - sweet
+
+  - synonym: Drinks
+    examples: |
+      - drinks
+      - drink
+      - beverages
+      - beverage
+      - juice
+
+  - lookup: category
+    examples: |
+      - Starters
+      - starters
+      - starter
+      - appetizers
+      - appetizer
+      - snacks
+      - Main Course
+      - main course
+      - mains
+      - main
+      - biryani
+      - biryanis
+      - curry
+      - Desserts
+      - desserts
+      - dessert
+      - sweets
+      - sweet
+      - Drinks
+      - drinks
+      - drink
+      - beverages
+      - beverage
+      - juice

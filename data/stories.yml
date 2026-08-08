@@ -1,0 +1,44 @@
+version: "3.1"
+
+stories:
+  - story: browse menu then book
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_menu
+      - action: utter_menu
+      - intent: ask_dish
+        entities:
+          - category: "Main Course"
+      - action: action_show_dishes
+      - intent: book_table
+      - action: booking_form
+      - active_loop: booking_form
+      - active_loop: null
+      - action: action_confirm_booking
+      - intent: thanks
+      - action: utter_thanks
+
+  - story: check timings and location
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_timings
+      - action: utter_timings
+      - intent: ask_location
+      - action: utter_location
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: dessert and drinks
+    steps:
+      - intent: ask_dish
+        entities:
+          - category: "Desserts"
+      - action: action_show_dishes
+      - intent: ask_dish
+        entities:
+          - category: "Drinks"
+      - action: action_show_dishes
+      - intent: goodbye
+      - action: utter_goodbye

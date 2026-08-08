@@ -1,0 +1,68 @@
+version: "3.1"
+
+rules:
+  - rule: Greet the user
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Say goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Reply to thanks
+    steps:
+      - intent: thanks
+      - action: utter_thanks
+
+  - rule: Bot challenge
+    steps:
+      - intent: bot_challenge
+      - action: utter_iamabot
+
+  - rule: Show the menu
+    steps:
+      - intent: ask_menu
+      - action: utter_menu
+
+  - rule: Show dishes of a category
+    steps:
+      - intent: ask_dish
+      - action: action_show_dishes
+
+  - rule: Timings
+    steps:
+      - intent: ask_timings
+      - action: utter_timings
+
+  - rule: Location
+    steps:
+      - intent: ask_location
+      - action: utter_location
+
+  - rule: Contact
+    steps:
+      - intent: ask_contact
+      - action: utter_contact
+
+  - rule: Start booking form
+    steps:
+      - intent: book_table
+      - action: booking_form
+      - active_loop: booking_form
+
+  - rule: Submit booking form
+    condition:
+      - active_loop: booking_form
+    steps:
+      - action: booking_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_confirm_booking
+
+  - rule: Fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
